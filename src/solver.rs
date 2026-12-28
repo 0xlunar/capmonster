@@ -656,6 +656,7 @@ pub struct AmazonAWSWAFTask<'a> {
     #[serde(rename = "type")]
     _type: &'static str,
     cookie_solution: bool,
+    #[serde(rename = "websiteURL")]
     website_url: &'a str,
     #[serde(flatten)]
     task_data: AmazonAWSWAFTaskData<'a>,
