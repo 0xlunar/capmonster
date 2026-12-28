@@ -597,11 +597,13 @@ pub struct AmazonAWSWAF;
 #[derive(Serialize)]
 #[serde(untagged, rename_all = "camelCase")]
 pub enum AmazonAWSWAFTaskData<'a> {
+    #[serde(rename_all = "camelCase")]
     Captcha {
         website_key: &'a str,
         user_agent: &'a str,
         captcha_script: &'a str,
     },
+    #[serde(rename_all = "camelCase")]
     CaptchaAndChallenge {
         website_key: &'a str,
         challenge_script: &'a str,
@@ -609,6 +611,7 @@ pub enum AmazonAWSWAFTaskData<'a> {
         context: &'a str,
         iv: &'a str,
     },
+    #[serde(rename_all = "camelCase")]
     Challenge {
         challenge_script: &'a str,
         context: &'a str,
@@ -692,7 +695,7 @@ impl<'a> AmazonAWSWAFTask<'a> {
 #[serde(rename_all = "camelCase")]
 pub struct AmazonAWSWAFSolution {
     pub cookies: AmazonAWSWAFSolutionCookies,
-    pub user_agent: BasiliskSolutionHeaders,
+    pub user_agent: String,
 }
 
 #[derive(Deserialize)]
